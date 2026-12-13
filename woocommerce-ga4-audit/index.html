@@ -11,7 +11,7 @@ permalink: /woocommerce-ga4-audit/
         <h1>Is your WooCommerce store losing sales in GA4?</h1>
         <p>If you run Google or Meta ads, those platforms decide where your budget goes based on the purchases they can see. When GA4 misses sales or counts them twice, your campaigns optimize on bad data. I'll check your real orders against GA4, order by order, and show you where the gaps are.</p>
         <div class="care-hero-actions">
-            <a href="https://calendly.com/faisalalvi33/new-meeting" target="_blank" rel="noopener" class="care-cta">Book a Free Tracking Audit</a>
+            <a href="#request" class="care-cta">Request the Free Audit</a>
             <a href="#checks" class="care-cta care-cta-outline">See What Gets Checked</a>
         </div>
     </div>
@@ -19,6 +19,34 @@ permalink: /woocommerce-ga4-audit/
 
 <section class="care-body">
     <div class="blog-container care-wide">
+
+        <div class="audit-request" id="request">
+            <h2 class="care-h2">Request your free audit</h2>
+            <p class="audit-request-sub">Two required fields, no call needed. I reply within 24 hours to confirm the store is a fit and to ask for read-only access.</p>
+            <form id="ga4AuditForm" class="audit-form" action="https://formspree.io/f/meorlpqb" method="POST" data-form-type="ga4_audit_request">
+                <div class="audit-form-row">
+                    <label for="ga4StoreUrl">Store URL</label>
+                    <input id="ga4StoreUrl" type="url" name="store_url" placeholder="https://yourstore.com" required>
+                </div>
+                <div class="audit-form-row">
+                    <label for="ga4Email">Your email</label>
+                    <input id="ga4Email" type="email" name="email" placeholder="you@yourstore.com" required>
+                </div>
+                <div class="audit-form-row">
+                    <label for="ga4Note">What looks off? <span class="audit-optional">(optional)</span></label>
+                    <textarea id="ga4Note" name="message" rows="3" placeholder="For example: GA4 shows about 30% fewer purchases than WooCommerce since October."></textarea>
+                </div>
+                <input type="hidden" name="_subject" value="Free GA4 audit request">
+                <input type="hidden" name="form_type" value="ga4_audit_request">
+                <input type="hidden" name="visit_source" id="ga4VisitSource" value="">
+                <div class="g-recaptcha audit-captcha" data-sitekey="6LfXIeMrAAAAAOgJ8FfzFM3dvfAQOLYh7pIzZkRh"></div>
+                <button id="ga4AuditSubmit" type="submit" class="care-cta">Request the Free Audit</button>
+                <p class="audit-form-alt">Prefer to talk first? <a href="https://calendly.com/faisalalvi33/new-meeting" target="_blank" rel="noopener">Book a short call</a>.</p>
+            </form>
+            <div id="ga4AuditThanks" class="audit-thanks" aria-live="polite" hidden>
+                Thanks! Your request is in. I'll reply within 24 hours with the next step.
+            </div>
+        </div>
 
         <h2 class="care-h2">Why broken tracking costs you money</h2>
         <p class="care-intro">Most stores never notice. Orders still arrive, money still lands, and GA4 shows a number that looks roughly right. The damage shows up in your ads. Google Ads and Meta use purchase data to decide who to target and which campaigns to scale. If a share of real sales never reaches them, campaigns that work look weak and get cut. If purchases are counted twice, campaigns that don't work look profitable and keep spending. Either way, the budget follows bad numbers, and the reports you send to your team or your clients stop matching the store.</p>
@@ -62,13 +90,13 @@ permalink: /woocommerce-ga4-audit/
                     <li>A prioritized list of fixes, most impactful first</li>
                     <li>Enough detail that your own developer or agency can act on it, if you'd rather not hire me</li>
                 </ul>
-                <a href="https://calendly.com/faisalalvi33/new-meeting" target="_blank" rel="noopener" class="care-cta">Book a Free Tracking Audit</a>
+                <a href="#request" class="care-cta">Request the Free Audit</a>
             </div>
         </div>
 
         <h2 class="care-h2">How it works</h2>
         <ol class="care-steps">
-            <li><strong>Book a short call.</strong> We go over your store, your ad setup, and what looks off. If the audit isn't the right fit, I'll tell you on the call.</li>
+            <li><strong>Send your store URL.</strong> Use the <a href="#request">short form</a>, or <a href="https://calendly.com/faisalalvi33/new-meeting" target="_blank" rel="noopener">book a short call</a> if you'd rather talk first. If the audit isn't the right fit, I'll tell you.</li>
             <li><strong>Share read-only access.</strong> Viewer access to GA4, plus either a WooCommerce order export for the agreed period or a read-only REST API key. No admin logins needed.</li>
             <li><strong>Get your report.</strong> I reconcile your orders against GA4, trace the causes, and send a written report with prioritized fixes. If you want help fixing them, I'll quote that separately.</li>
         </ol>
@@ -180,14 +208,53 @@ permalink: /woocommerce-ga4-audit/
 
         <div class="post-cta">
             <h2>Find out what GA4 is missing</h2>
-            <p>Book a short call, share read-only access, and get a written report comparing your real orders with what GA4 recorded.</p>
-            <a href="https://calendly.com/faisalalvi33/new-meeting" target="_blank" rel="noopener" class="post-cta-btn">Book a Free Tracking Audit</a>
+            <p>Send your store URL, share read-only access, and get a written report comparing your real orders with what GA4 recorded.</p>
+            <a href="#request" class="post-cta-btn">Request the Free Audit</a>
             <p class="post-cta-alt">Prefer email? <a href="mailto:hello@faisalalvi.com">hello@faisalalvi.com</a></p>
         </div>
 
         <p class="care-footer-note">Want a wider check of the store itself, covering security, speed, and checkout? See the <a href="/woocommerce-audit/">WooCommerce Store Audit</a>. Questions first? <a href="mailto:hello@faisalalvi.com">Email me directly</a>.</p>
     </div>
 </section>
+
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script>
+(function () {
+    var form = document.getElementById('ga4AuditForm');
+    if (!form) return;
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var btn = document.getElementById('ga4AuditSubmit');
+        var thanks = document.getElementById('ga4AuditThanks');
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        try {
+            var visit = document.getElementById('ga4VisitSource');
+            if (visit && window.faSource) { visit.value = window.faSource(); }
+            var res = await fetch(form.action, {
+                method: 'POST',
+                headers: { 'Accept': 'application/json' },
+                body: new FormData(form)
+            });
+            if (res.ok) {
+                if (window.faTrack) { window.faTrack('generate_lead', { form_type: 'ga4_audit_request' }); }
+                form.reset();
+                form.hidden = true;
+                if (thanks) { thanks.hidden = false; }
+            } else {
+                console.warn('Form submit failed', await res.text());
+                alert('Sorry, something went wrong. Please try again, or email hello@faisalalvi.com.');
+            }
+        } catch (err) {
+            console.error(err);
+            alert('Network error. Please try again, or email hello@faisalalvi.com.');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Request the Free Audit';
+        }
+    });
+})();
+</script>
 
 <script type="application/ld+json">
 {

@@ -697,3 +697,35 @@ h3.care-tier-name { margin-top: 0; }
 
 /* ── Tools page ── */
 .tools-h3 { font-size: 1.05rem; font-weight: 700; margin: 1.25rem 0 0.25rem; color: #0d1117; }
+
+/* ── GA4 audit request form ── */
+.audit-request {
+    background: #f8f7ff;
+    border: 1px solid #e0e7ff;
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin: 0 0 3rem;
+}
+.audit-request-sub { color: #444; font-size: 0.98rem; line-height: 1.7; margin: -0.5rem 0 1.25rem; }
+.audit-form-row { margin-bottom: 1rem; }
+.audit-form-row label { display: block; font-weight: 600; font-size: 0.92rem; color: #0d1117; margin-bottom: 0.35rem; }
+.audit-optional { font-weight: 400; color: #6b7280; }
+.audit-form input,
+.audit-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.98rem;
+    background: #fff;
+}
+.audit-form input:focus,
+.audit-form textarea:focus { outline: 2px solid #a78bfa; outline-offset: 1px; border-color: #4338ca; }
+.audit-captcha { margin: 0.25rem 0 1rem; }
+.audit-form .care-cta { display: inline-block; width: auto; cursor: pointer; font-family: inherit; }
+.audit-form-alt { margin: 0.9rem 0 0; font-size: 0.92rem; color: #555; }
+.audit-form-alt a { color: #4338ca; font-weight: 600; }
+.audit-thanks { color: #166534; background: #ecfdf5; border: 1px solid #bbf7d0; border-radius: 8px; padding: 1rem; font-weight: 600; }
+@media (max-width: 520px) { .audit-request { padding: 1.25rem; } }

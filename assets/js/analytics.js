@@ -137,9 +137,50 @@
         return out + ' | pages: ' + t.pages.join(', ');
     };
 
+    // ---- Own visits ---------------------------------------------------------
+    // Open any page once with ?fa_internal=1 in each of your own browsers and
+    // devices. Visits from that browser then carry traffic_type=internal, and
+    // the active GA4 "Internal Traffic" data filter drops them. ?fa_internal=0
+    // turns it off again. Stored only in this browser.
+    var INTERNAL_KEY = 'fa_internal';
+    var internal = false;
+    try {
+        var iq = new URLSearchParams(location.search).get('fa_internal');
+        if (iq === '1') localStorage.setItem(INTERNAL_KEY, '1');
+        if (iq === '0') localStorage.removeItem(INTERNAL_KEY);
+        internal = localStorage.getItem(INTERNAL_KEY) === '1';
+        if (iq === '1' || iq === '0') {
+            history.replaceState(null, '', location.pathname + location.hash);
+            alert(iq === '1' ? 'This browser is now marked as yours. GA4 will ignore its visits.' : 'This browser is no longer marked as yours.');
+        }
+    } catch (e) {}
+
+    // ---- Calendly booking finished -----------------------------------------
+    // Calendly sends the visitor to /booked/?via=calendly after a booking (set
+    // in the Calendly event's confirmation page settings). Count it as a lead
+    // only when it really came from Calendly, once per browser session, and
+    // strip every query parameter first so no invitee details reach GA4.
+    var bookedLead = false;
+    if (path === '/booked/') {
+        var fromCalendly = false;
+        try {
+            var bq = new URLSearchParams(location.search);
+            var bref = document.referrer ? new URL(document.referrer).hostname : '';
+            fromCalendly = bq.get('via') === 'calendly' || /(^|\.)calendly\.com$/.test(bref);
+            history.replaceState(null, '', location.pathname);
+            if (fromCalendly && !sessionStorage.getItem('fa_booked')) {
+                sessionStorage.setItem('fa_booked', '1');
+                bookedLead = true;
+            }
+        } catch (e) {}
+        pageType = 'booking_confirmed';
+    }
+
     // ---- Load GA4 ---------------------------------------------------------
     gtag('js', new Date());
-    gtag('config', GA_ID, { page_type: pageType });
+    var gaConfig = { page_type: pageType };
+    if (internal) gaConfig.traffic_type = 'internal';
+    gtag('config', GA_ID, gaConfig);
     if (IS_PROD) {
         var s = document.createElement('script');
         s.async = true;
@@ -156,6 +197,9 @@
     window.faTrack = track; // used by the homepage form success handler
 
     if (SERVICES[path]) track('view_service', { service_name: SERVICES[path] });
+    // generate_lead is already a GA4 key event, so a finished booking counts
+    // as a lead without any extra GA4 setup.
+    if (bookedLead) track('generate_lead', { form_type: 'calendly_booking' });
 
     // ---- Click classification ---------------------------------------------
     function location_of(a) {
@@ -280,7 +324,7 @@
         var f = e.target.closest && e.target.closest('form');
         if (!f || f.getAttribute('data-fa-started')) return;
         f.setAttribute('data-fa-started', '1');
-        track('form_start', { form_type: f.id === 'v2ContactForm' ? 'contact_form' : 'other_form' });
+        track('form_start', { form_type: f.getAttribute('data-form-type') || (f.id === 'v2ContactForm' ? 'contact_form' : 'other_form') });
     });
 
     // ---- Blog: counts a real read, not a bounce ---------------------------

@@ -507,6 +507,33 @@
             font-size: 0.9rem;
         }
 
+        /* Fixed-price offers, visible without scrolling to #care */
+        .v2-hero-offers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0 0;
+            padding: 0;
+            list-style: none;
+        }
+        .v2-hero-offers a {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border: 1px solid #c7d2fe;
+            border-radius: 999px;
+            background: #f5f3ff;
+            color: #3730a3;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .v2-hero-offers a:hover,
+        .v2-hero-offers a:focus-visible {
+            background: #4338ca;
+            border-color: #4338ca;
+            color: #fff;
+        }
+
         /* Sticky mobile CTA: hidden on desktop, shown on mobile */
         .v2-sticky-cta {
             display: none;
@@ -1774,6 +1801,11 @@
                         <a href="#portfolio" class="v2-btn-outline">See My Work</a>
                     </div>
                     <p class="v2-hero-reassure"><i class="ti-check"></i> Free 20-min code audit &nbsp;·&nbsp; No obligation &nbsp;·&nbsp; Reply within 24 hours</p>
+                    <ul class="v2-hero-offers" aria-label="Fixed-price services">
+                        <li><a href="/woocommerce-audit/">Store Audit &middot; $249</a></li>
+                        <li><a href="/hack-recovery/">Hack Recovery &middot; $199</a></li>
+                        <li><a href="/care-plan/">Care Plan &middot; from $240/mo</a></li>
+                    </ul>
                     <div class="v2-stat-row">
                         <div class="v2-stat">
                             <strong>12+</strong>

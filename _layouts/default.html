@@ -7,6 +7,7 @@
     <!-- SEO: title, description, canonical, OG, Twitter, JSON-LD (jekyll-seo-tag) -->
     {% seo %}
     {% feed_meta %}
+    {% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{ '/assets/imgs/favicon/favicon.ico' | relative_url }}">

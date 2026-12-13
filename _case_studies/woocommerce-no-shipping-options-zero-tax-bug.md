@@ -5,6 +5,10 @@ description: "A WooCommerce store charged $0 tax on every order and showed no sh
 read_time: "8 min read"
 excerpt_text: "A store was charging $0 tax on every single order and couldn't ship internationally at all. Neither problem was a WooCommerce bug. Here's the actual checklist that found both."
 tags: [woocommerce, shipping, tax, debugging]
+cta_title: "Shipping or tax acting strangely on your store?"
+cta_text: "The WooCommerce Store Audit checks shipping, tax, checkout, security and speed, and ends in a written report with the problems ranked."
+cta_url: /woocommerce-audit/
+cta_label: "See the Store Audit"
 image:
   path: /assets/imgs/blog/og-woocommerce-no-shipping-options-zero-tax-bug.png
   width: 1200

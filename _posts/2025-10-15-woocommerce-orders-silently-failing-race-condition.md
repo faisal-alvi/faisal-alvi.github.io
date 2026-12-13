@@ -4,6 +4,10 @@ description: "Card charged, gateway says success, but WooCommerce has no order. 
 read_time: "7 min read"
 excerpt_text: "The card is charged and the gateway shows success, but WooCommerce has no order. Here is a step-by-step way to prove the gap, find the pattern, and trace the race condition behind it."
 tags: [woocommerce, debugging, payments]
+cta_title: "Charged customers but missing orders on your store?"
+cta_text: "The WooCommerce Store Audit checks checkout, payment gateway callbacks and plugin conflicts, and ends in a written report with the problems ranked."
+cta_url: /woocommerce-audit/
+cta_label: "See the Store Audit"
 image:
   path: /assets/imgs/blog/og-woocommerce-orders-silently-failing-race-condition.png
   width: 1200

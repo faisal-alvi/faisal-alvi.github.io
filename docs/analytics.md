@@ -97,3 +97,10 @@ Why: first direct website lead (2026-11-15) could not be traced. GA4 showed no r
 - `copy_email` event covers visitors who copy the address instead of clicking.
 - GA4 Admin to do: register event-scoped custom dimension `found_via`.
 - Tag every link you share with UTMs, see dev-context `faisalalvi.com/UTM-LINKS.md`. The LinkedIn app and Gmail strip the referrer, so untagged clicks land as `(direct)`.
+
+## Changes from the GA4 review (2026-12-13)
+- **Own visits:** open any page once with `?fa_internal=1` in each of your own browsers and devices (an alert confirms). `analytics.js` then adds `traffic_type: 'internal'` to the GA4 config, and the GA4 data filter "Internal Traffic" (now **Active**) drops those events. `?fa_internal=0` undoes it. No IP rules exist under Define internal traffic, so the filter drops nothing else.
+- **Real bookings:** `/booked/` (noindex, not in sitemap). When the visitor arrives from Calendly (`?via=calendly` or a calendly.com referrer), it sends `generate_lead` with `form_type=calendly_booking`, once per session. All query parameters are stripped before GA4 loads, so invitee details never reach GA4. Needs the Calendly event's confirmation page set to redirect to `https://faisalalvi.com/booked/?via=calendly` with "pass event details" off (paid Calendly plans only).
+- **GA4 audit form:** `/woocommerce-ga4-audit/#request` posts to the same Formspree form with `_subject` "Free GA4 audit request" and `form_type=ga4_audit_request`, plus `visit_source`. Success sends `generate_lead` with `form_type=ga4_audit_request`. `form_start` now reads `data-form-type` from the form.
+- **Saved comparison:** GA4 Admin > Comparisons > "Real visitors (no bots, no own city)". Use it in any report to hide data-center bot cities, China, and Ahmedabad/Gandhinagar (own visits before the flag existed). "(not set)" city could not be selected there.
+- Key events stay `generate_lead` only (plus GA4's defaults). Booking clicks remain intent, not conversions.
