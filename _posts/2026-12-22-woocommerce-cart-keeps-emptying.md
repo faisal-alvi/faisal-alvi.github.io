@@ -3,7 +3,7 @@ title: "WooCommerce Cart Keeps Emptying: Causes and How to Fix It"
 description: "WooCommerce cart keeps emptying or customers get logged out before checkout? The session cookie, cache rules and domain mismatches to check, in order."
 read_time: "8 min read"
 excerpt_text: "When a WooCommerce cart empties or a customer is logged out mid-purchase, the cause is almost always the session cookie or a cache sitting in front of it. Here is the order to check them in."
-date: 2026-12-22 13:52:10 +0530
+date: 2026-12-22 13:46:30 +0530
 tags: [woocommerce, checkout, debugging, maintenance]
 cta_title: "Carts vanishing and you cannot see why?"
 cta_text: "The WooCommerce Store Audit checks checkout, caching and plugin conflicts, and returns a written report with what to fix first."
